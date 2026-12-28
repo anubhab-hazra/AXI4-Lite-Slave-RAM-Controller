@@ -54,11 +54,12 @@ The design consists of two main modules:
 
 ```mermaid
 flowchart TB
-    M["<b>AXI4-Lite Master</b><br/>Generates read/write requests"]
-    C["<b>AXI4-Lite RAM Controller</b> (axi_top_ram.v)<br/>Five AXI channels + Read/Write FSMs"]
-    R["<b>RAM Design</b> (ram_design.v)<br/>1024 × 32-bit memory"]
+    M["<b>AXI Master</b><br/>External device / processor<br/>Initiates read and write requests"]
+    C["<b>AXI4-Lite Slave Controller</b><br/>Receives requests and controls RAM access"]
+    R["<b>RAM (1024 × 32)</b><br/>Stores and retrieves data"]
 
-    M <--> C
+    M -->|AXI requests| C
+    C -->|AXI responses| M
     C <--> R
 
     classDef master fill:#1f2430,stroke:#4a5578,color:#ffffff
