@@ -52,6 +52,23 @@ The design consists of two main modules:
 - Generates write and read responses.
 - Interfaces with the internal synchronous RAM.
 
+```mermaid
+flowchart TB
+    M["<b>AXI4-Lite Master</b><br/>Generates read/write requests"]
+    C["<b>AXI4-Lite RAM Controller</b> (axi_top_ram.v)<br/>Five AXI channels + Read/Write FSMs"]
+    R["<b>RAM Design</b> (ram_design.v)<br/>1024 × 32-bit memory"]
+
+    M <--> C
+    C <--> R
+
+    classDef master fill:#1f2430,stroke:#4a5578,color:#ffffff
+    classDef ctrl fill:#1f2b23,stroke:#4a7058,color:#ffffff
+    classDef ram fill:#1a1917,stroke:#555555,color:#ffffff
+    class M master
+    class C ctrl
+    class R ram
+```
+
 ## Verification
 
 A Verilog testbench (`tb_axi_lite_ram.v`) was developed to verify the controller's read and write operations.
